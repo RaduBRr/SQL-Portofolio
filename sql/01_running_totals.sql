@@ -1,0 +1,1 @@
+SELECT OrderDate,TotalDue,SUM(TotalDue) OVER(ORDER BY OrderDate) RunningRevenue FROM Sales.SalesOrderHeader;

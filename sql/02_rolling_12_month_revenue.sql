@@ -1,0 +1,1 @@
+WITH M AS (SELECT DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1) SalesMonth,SUM(TotalDue) Revenue FROM Sales.SalesOrderHeader GROUP BY YEAR(OrderDate),MONTH(OrderDate)) SELECT *,SUM(Revenue) OVER(ORDER BY SalesMonth ROWS BETWEEN 11 PRECEDING AND CURRENT ROW) Rolling12 FROM M;

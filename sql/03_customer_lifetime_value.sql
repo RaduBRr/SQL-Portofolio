@@ -1,0 +1,1 @@
+SELECT CustomerID,SUM(TotalDue) LifetimeRevenue,RANK() OVER(ORDER BY SUM(TotalDue) DESC) CustomerRank FROM Sales.SalesOrderHeader GROUP BY CustomerID;
